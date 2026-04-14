@@ -15,6 +15,7 @@ impl FromRecoveredTx<OpTxEnvelope> for TxEnv {
             OpTxEnvelope::Legacy(tx) => Self::from_recovered_tx(tx.tx(), caller),
             OpTxEnvelope::Eip1559(tx) => Self::from_recovered_tx(tx.tx(), caller),
             OpTxEnvelope::Eip2930(tx) => Self::from_recovered_tx(tx.tx(), caller),
+            OpTxEnvelope::Eip4844(tx) => Self::from_recovered_tx(tx.tx(), caller),
             OpTxEnvelope::Eip7702(tx) => Self::from_recovered_tx(tx.tx(), caller),
             OpTxEnvelope::Deposit(tx) => Self::from_recovered_tx(tx.inner(), caller),
         }
@@ -64,6 +65,7 @@ impl FromTxWithEncoded<OpTxEnvelope> for OpTransaction<TxEnv> {
             OpTxEnvelope::Legacy(tx) => Self::from_encoded_tx(tx, caller, encoded),
             OpTxEnvelope::Eip1559(tx) => Self::from_encoded_tx(tx, caller, encoded),
             OpTxEnvelope::Eip2930(tx) => Self::from_encoded_tx(tx, caller, encoded),
+            OpTxEnvelope::Eip4844(tx) => Self::from_encoded_tx(tx, caller, encoded),
             OpTxEnvelope::Eip7702(tx) => Self::from_encoded_tx(tx, caller, encoded),
             OpTxEnvelope::Deposit(tx) => Self::from_encoded_tx(tx.inner(), caller, encoded),
         }
